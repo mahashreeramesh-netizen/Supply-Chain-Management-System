@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # SupplyChainPro – Supply Chain Management System
 
 A web app that follows goods from the supplier to the customer's door: choose vendors, raise purchase orders, receive stock into warehouses, fulfil customer orders, ship them with a carrier and see how the whole chain is performing.
@@ -190,3 +191,7 @@ All 34 screenshots are in [`assets/screenshots`](assets/screenshots).
 Mahashree.R – Free Web Development Internship Online, Data Alcott Systems
 
 Task link: https://www.freeinternships.in/blog/
+=======
+# Supply-Chain-Management-System
+**Supply Chain Management System** is a web-based application designed to manage and streamline supply chain operations, including inventory tracking, order management, supplier coordination, and delivery monitoring.
+>>>>>>> fa371c1ddc90fc9cf92f26a6de77a624a44fe9ce
