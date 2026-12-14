@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<!-- SupplyChainPro - Supply Chain Management System -->
+<!-- Free Web Development Internship Online Task (WD-LOG-005) - Data Alcott Systems -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SupplyChainPro - Supply Chain Management System</title>
+  <meta name="description" content="Supply chain management system: suppliers, procurement, inventory, orders, logistics and analytics in one place.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // apply the saved theme before the page paints (avoids a white flash)
+    try { if (localStorage.getItem('scp.theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+  </script>
+</head>
+<body>
+
+  <!-- ============ Loading ============ -->
+  <div id="boot" class="boot">
+    <div class="boot-mark"><span></span><span></span><span></span></div>
+    <p>Loading SupplyChainPro...</p>
+  </div>
+
+  <!-- ============ Login / Register ============ -->
+  <div id="auth" class="auth" hidden>
+    <section class="auth-side">
+      <div class="brand brand-light"><span class="brand-logo"><i class="fa-solid fa-link"></i></span><span>SupplyChain<b>Pro</b></span></div>
+      <h1>From supplier to doorstep, on one screen.</h1>
+      <p>Buy from the right vendors, keep shelves stocked and get every order out on time.</p>
+      <ol class="auth-flow" aria-label="How goods move">
+        <li><i class="fa-solid fa-handshake"></i><span>Source</span></li>
+        <li><i class="fa-solid fa-file-invoice"></i><span>Procure</span></li>
+        <li><i class="fa-solid fa-warehouse"></i><span>Store</span></li>
+        <li><i class="fa-solid fa-cart-shopping"></i><span>Sell</span></li>
+        <li><i class="fa-solid fa-truck-fast"></i><span>Deliver</span></li>
+      </ol>
+      <p class="auth-foot">Supply Chain Management System &middot; WD-LOG-005</p>
+    </section>
+
+    <section class="auth-main">
+      <div class="auth-card">
+        <div class="auth-tabs" role="tablist">
+          <button class="active" data-auth-tab="signin" role="tab">Sign in</button>
+          <button data-auth-tab="signup" role="tab">Create account</button>
+        </div>
+
+        <form id="signin-form" class="stack" novalidate>
+          <h2>Welcome back</h2>
+          <label>Email<input type="email" name="email" autocomplete="username" required placeholder="you@company.in"></label>
+          <label>Password
+            <span class="pw-wrap"><input type="password" name="password" autocomplete="current-password" required placeholder="Your password">
+            <button type="button" class="pw-eye" aria-label="Show password"><i class="fa-regular fa-eye"></i></button></span>
+          </label>
+          <p class="form-error" id="signin-error" role="alert"></p>
+          <button class="btn primary block" type="submit">Sign in</button>
+        </form>
+
+        <form id="signup-form" class="stack" hidden novalidate>
+          <h2>Create your account</h2>
+          <label>Full name<input name="name" required placeholder="e.g. Priya Sharma"></label>
+          <label>Email<input type="email" name="email" required placeholder="you@company.in"></label>
+          <label>Phone (optional)<input name="phone" placeholder="+91"></label>
+          <label>Password<input type="password" name="password" required minlength="6" placeholder="At least 6 characters"></label>
+          <p class="hint">New accounts start as <b>Warehouse</b> staff. An admin can change the role.</p>
+          <p class="form-error" id="signup-error" role="alert"></p>
+          <button class="btn primary block" type="submit">Create account</button>
+        </form>
+
+        <div class="demo">
+          <p>Try a demo account</p>
+          <div class="demo-row">
+            <button type="button" data-demo="admin@supplychainpro.in|admin123"><b>Admin</b><span>Full access</span></button>
+            <button type="button" data-demo="rahul@supplychainpro.in|manager123"><b>Manager</b><span>Procurement</span></button>
+            <button type="button" data-demo="divya@supplychainpro.in|staff123"><b>Warehouse</b><span>Stock &amp; dispatch</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ Main app ============ -->
+  <div id="app" class="app" hidden>
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar" aria-label="Main">
+      <div class="brand"><span class="brand-logo"><i class="fa-solid fa-link"></i></span><span>SupplyChain<b>Pro</b></span></div>
+      <div class="nav" id="nav">
+        <a href="#dashboard" data-page="dashboard"><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a>
+        <p class="nav-group">Source</p>
+        <a href="#suppliers" data-page="suppliers"><i class="fa-solid fa-handshake"></i><span>Suppliers</span></a>
+        <a href="#procurement" data-page="procurement"><i class="fa-solid fa-file-invoice"></i><span>Procurement</span><em class="nav-count" id="count-procurement"></em></a>
+        <p class="nav-group">Store</p>
+        <a href="#inventory" data-page="inventory"><i class="fa-solid fa-boxes-stacked"></i><span>Inventory</span><em class="nav-count warn" id="count-inventory"></em></a>
+        <p class="nav-group">Deliver</p>
+        <a href="#orders" data-page="orders"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span><em class="nav-count" id="count-orders"></em></a>
+        <a href="#logistics" data-page="logistics"><i class="fa-solid fa-truck-fast"></i><span>Logistics</span><em class="nav-count warn" id="count-logistics"></em></a>
+        <p class="nav-group">Insight</p>
+        <a href="#reports" data-page="reports"><i class="fa-solid fa-chart-line"></i><span>Analytics &amp; Reports</span></a>
+        <a href="#team" data-page="team" data-admin><i class="fa-solid fa-users-gear"></i><span>Users &amp; Settings</span></a>
+      </div>
+      <div class="side-foot">
+        <span class="sync" id="sync-state" title="Data storage"><i></i><span>Saved in this browser</span></span>
+      </div>
+    </nav>
+    <div class="scrim" id="scrim"></div>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Top Bar -->
+      <header class="top-bar">
+        <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+        <div class="crumbs"><span id="crumb-group">Overview</span><i class="fa-solid fa-chevron-right"></i><b id="page-title">Dashboard</b></div>
+        <button class="search-btn" id="search-btn"><i class="fa-solid fa-magnifying-glass"></i><span>Search PO, order, SKU, tracking...</span><kbd>Ctrl K</kbd></button>
+        <div class="top-actions">
+          <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode" title="Dark mode"><i class="fa-solid fa-moon"></i></button>
+          <div class="bell-wrap">
+            <button class="icon-btn" id="bell-btn" aria-label="Alerts" title="Alerts"><i class="fa-regular fa-bell"></i><em id="bell-count" hidden></em></button>
+            <div class="popover" id="bell-pop" hidden></div>
+          </div>
+          <div class="user-wrap">
+            <button class="user-btn" id="user-btn"><span class="avatar" id="user-avatar"></span><span class="user-meta"><b id="user-name"></b><small id="user-role"></small></span><i class="fa-solid fa-chevron-down"></i></button>
+            <div class="popover menu" id="user-pop" hidden>
+              <a href="#profile"><i class="fa-regular fa-user"></i>My profile</a>
+              <button id="logout-btn"><i class="fa-solid fa-arrow-right-from-bracket"></i>Sign out</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section id="view" class="view" tabindex="-1"></section>
+    </main>
+  </div>
+
+  <!-- side panel for record details -->
+  <div class="drawer-wrap" id="drawer" hidden>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer-head"><div><small id="drawer-kicker"></small><h3 id="drawer-title"></h3></div>
+        <button class="icon-btn" data-close-drawer aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>
+      <div class="drawer-body" id="drawer-body"></div>
+    </aside>
+  </div>
+
+  <!-- quick search -->
+  <div class="search-wrap" id="search" hidden>
+    <div class="search-card">
+      <label class="search-input"><i class="fa-solid fa-magnifying-glass"></i><input id="search-input" placeholder="Search suppliers, products, POs, orders, tracking numbers" autocomplete="off"><kbd>Esc</kbd></label>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+
+  <div id="modal" class="modal" hidden></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/suppliers.js"></script>
+  <script src="js/procurement.js"></script>
+  <script src="js/inventory.js"></script>
+  <script src="js/orders.js"></script>
+  <script src="js/logistics.js"></script>
+  <script src="js/reports.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
