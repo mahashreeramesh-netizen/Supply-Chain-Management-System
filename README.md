@@ -12,8 +12,8 @@ A web app that follows goods from the supplier to the customer's door: choose ve
 | **Company** | Data Alcott Systems – www.dataalcott.com |
 | **Internship** | Free Web Development Internship Online |
 | **Task link** | https://www.freeinternships.in/blog/ |
-| **Live website** | _add your GitHub Pages link here_ |
-| **Demo video (YouTube)** | _add your YouTube link here_ |
+| **Live website** | https://mahashreeramesh-netizen.github.io/Supply-Chain-Management-System/ |
+| **Demo video (YouTube)** | https://youtu.be/Do7fUT-8iyE |
 | **Database** | Not required (JavaScript arrays + localStorage) |
 
 ---
